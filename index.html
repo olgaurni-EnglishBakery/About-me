@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>English with (Your Name) — Репетитор английского</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffecd2; /* warm */
+      --bg2: #fcb69f; /* peach */
+      --accent: #6a00f4; /* violet */
+      --accent-2: #00c2ff; /* cyan */
+      --glass: rgba(255,255,255,0.18);
+      --card: rgba(255,255,255,0.9);
+      --text: #0f172a;
+      --muted: #334155;
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; color:var(--text);background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+    /* Fixed top navigation */
+    header{position:fixed;top:0;left:0;right:0;z-index:999;backdrop-filter: blur(8px);background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.12));border-bottom:1px solid rgba(255,255,255,0.25)}
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-family:Rubik}
+    .brand h1{font-size:18px;margin:0}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:600}
+    nav a:hover, nav a.active{background:var(--glass)}
+    /* Mobile */
+    .hamburger{display:none;background:none;border:none;font-size:22px}
+    .hero{min-height:100vh;padding-top:88px;display:grid;place-items:center}
+    .container{max-width:1100px;margin:0 auto;padding:48px 20px}
+
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));border-radius:var(--radius);padding:28px;box-shadow:0 10px 30px rgba(15,23,42,0.08)}
+
+    .hero-title{font-family:Rubik,Inter;font-size:40px;line-height:1.02;margin:0 0 12px}
+    .lead{margin:0 0 18px;color:var(--muted)}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-outline{background:transparent;border:2px solid rgba(10,10,10,0.06)}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));box-shadow:0 6px 18px rgba(10,10,30,0.04)}
+    .service h3{margin:0 0 8px}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea,select{padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.08);font-size:15px}
+
+    footer{text-align:center;padding:28px 20px;color:var(--muted)}
+
+    /* Accent blob */
+    .blob{position:relative;width:100%;height:260px;border-radius:20px;overflow:hidden}
+    .blob::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 20% 30%, rgba(106,0,244,0.18), transparent 8%), radial-gradient(circle at 80% 70%, rgba(0,194,255,0.16), transparent 8%);filter:blur(28px);transform:scale(1.02)}
+
+    /* Responsive */
+    @media(max-width:960px){
+      .hero-grid{grid-template-columns:1fr;}
+      .hamburger{display:block}
+      nav ul{display:none;position:absolute;right:18px;top:64px;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));padding:12px;border-radius:12px;box-shadow:0 8px 30px rgba(10,10,30,0.08)}
+      nav ul.show{display:flex;flex-direction:column;min-width:180px}
+    }
+
+    /* small polish */
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));font-weight:700}
+
+    /* scroll behavior */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">EN</div>
+        <div>
+          <h1>English с <span style="color:var(--accent)">Никитиной Ольгой Юрьевной</span></h1>
+          <div style="font-size:12px;color:var(--muted)">Репетитор английского — онлайн и оффлайн</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="hamburger" aria-label="open menu" onclick="toggleMenu()">☰</button>
+        <ul id="navList">
+          <li><a href="#home" class="nav-link active">Главная</a></li>
+          <li><a href="#about" class="nav-link">Обо мне</a></li>
+          <li><a href="#services" class="nav-link">Услуги</a></li>
+          <li><a href="#testimonials" class="nav-link">Отзывы</a></li>
+          <li><a href="#contact" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="card">
+              <p class="chip">Быстро. Уверенно. Весело.</p>
+              <h2 class="hero-title">Учите английский с радостью — разговорный, школьная программа, подготовка к ОГЭ</h2>
+              <p class="lead">Индивидуальные занятия для детей и взрослых: разговорная практика, грамматика, произношение и подготовка к тестам. Пробный урок — бесплатно.</p>
+              <div class="cta-row">
+                <button class="btn btn-primary" onclick="location.href='#contact'">Записаться</button>
+                <button class="btn btn-outline" onclick="location.href='#services'">Услуги</button>
+              </div>
+
+              <div class="services" style="margin-top:18px">
+                <div class="service">
+                  <h3>Онлайн занятия</h3>
+                  <p>Гибкий график, индивидуальная программа и обратная связь.</p>
+                </div>
+                <div class="service">
+                  <h3>Подготовка к ОГЭ</h3>
+                  <p>Школьный экзамен ОГЭ — стратегии и практика.</p>
+                </div>
+                <div class="service">
+                  <h3>Детская программа</h3>
+                  <p>Весёлые уроки, игры и задания для устойчивого прогресса.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="blob card" aria-hidden="true">
+              <!-- bright visual — keep decorative -->
+              <svg viewBox="0 0 600 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#6a00f4" stop-opacity="0.75"/>
+                    <stop offset="1" stop-color="#00c2ff" stop-opacity="0.75"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="600" height="400" fill="url(#g1)"></rect>
+                <g fill="rgba(255,255,255,0.9)">
+                  <circle cx="120" cy="100" r="34" />
+                  <circle cx="220" cy="60" r="18" />
+                  <circle cx="300" cy="170" r="22" />
+                </g>
+                <text x="50%" y="55%" text-anchor="middle" font-family="Rubik, Inter" font-size="28" font-weight="700" fill="white">Пробный урок бесплатно</text>
+              </svg>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:12px">
+              <div class="card" style="flex:1;text-align:center">
+                <strong>Цена от 900 ₽/ч</strong>
+                <div style="font-size:13px;color:var(--muted)">Скидки при долгосрочном пакете</div>
+              </div>
+              <div class="card" style="width:120px;text-align:center;display:flex;flex-direction:column;justify-content:center">
+                <div style="font-size:26px;font-weight:800;color:var(--accent)">99%</div>
+                <div style="font-size:12px;color:var(--muted)">удовлетворённых учеников</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- About -->
+        <section id="about" style="margin-top:34px">
+          <div class="card">
+            <h2>Обо мне</h2>
+            <p class="lead">Здравствуйте! Меня зовут Никитина Ольга Юрьевна. Более 20 лет я помогаю ученикам преодолевать языковой барьер и уверенно говорить по-английски. Учу через разговор, проекты и игровые задания — так знания быстрее закрепляются.</p>
+            <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+              <div class="chip">Высшее педагогическое образование</div>
+              <div class="chip">Опыт: 20+ лет</div>
+              <div class="chip">Онлайн + оффлайн</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Services detailed -->
+        <section id="services" style="margin-top:24px">
+          <h2 style="margin-bottom:12px">Услуги</h2>
+          <div class="card">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1;min-width:220px">
+                <h3>Индивидуальные занятия</h3>
+                <p>Персональная программа, тестирование уровня, регулярная оценка прогресса.</p>
+              </div>
+              <div style="flex:1;min-width:220px">
+                <h3>Групповые уроки</h3>
+                <p>Небольшие группы до 4 человек — говорим больше, тратим меньше.</p>
+              </div>
+              <div style="flex:1;min-width:220px">
+                <h3>Подготовка к экзаменам</h3>
+                <p>Стратегии, симуляции тестов, изучение типичных ошибок.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" style="margin-top:24px">
+          <h2 style="margin-bottom:12px">Отзывы</h2>
+          <div class="testimonials">
+            <div class="card">
+              <p><strong>Анна, 28</strong></p>
+              <p>"Через 3 месяца почувствовала уверенность в разговорной речи. Уроки интересные и продуктивные."</p>
+            </div>
+            <div class="card">
+              <p><strong>Иван, 16</strong></p>
+              <p>"Помогла подготовиться к школьному экзамену — результат стал лучше на 70%"</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" style="margin-top:24px">
+          <h2 style="margin-bottom:12px">Контакты</h2>
+          <div class="card" style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+            <div>
+              <p class="lead">Оставьте заявку — я свяжусь в течение дня.</p>
+              <form onsubmit="event.preventDefault(); alert('Спасибо! Я свяжусь с вами.');">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="phone" placeholder="Телефон (опционально)">
+                <select name="service">
+                  <option>Индивидуальные занятия</option>
+                  <option>Групповые уроки</option>
+                  <option>Подготовка к экзаменам</option>
+                </select>
+                <textarea name="msg" rows="4" placeholder="Кратко о цели обучения"></textarea>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-primary" type="submit">Отправить</button>
+                  <button class="btn" type="button" onclick="location.href='mailto:olgaurni@gmail.com'">Написать на email</button>
+                </div>
+              </form>
+            </div>
+
+            <aside>
+              <div class="card" style="margin-bottom:12px">
+                <h3>График</h3>
+                <p>Пн–Пт: 10:00–20:00<br>Сб: 10:00–15:00</p>
+              </div>
+              <div class="card">
+                <h3>Адрес</h3>
+                <p>Онлайн / г. Коломна</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <footer style="margin-top:28px">
+          <div class="card">
+            <p style="margin:0">© <strong>Ольга Юрьевна</strong> — Репетитор английского. Все права защищены.</p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMenu(){
+      const ul = document.getElementById('navList');
+      ul.classList.toggle('show');
+    }
+
+    // Active link on scroll
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function onScroll(){
+      const scrollPos = window.scrollY + 120; // offset for fixed header
+      sections.forEach(sec => {
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        const id = sec.id;
+        const link = document.querySelector('.nav-link[href="#'+id+'"]');
+        if(!link) return;
+        if(scrollPos >= top && scrollPos < bottom){
+          navLinks.forEach(n=>n.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+  </script>
+</body>
+</html>
